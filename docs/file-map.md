@@ -1,3 +1,6 @@
+---
+description: "このワークフローのファイル単位の依存関係（エントリポイント、呼び出しの流れ、internal/ の各パッケージの import 元）と、カスタマイズ時に変更するファイルの一覧。コードを探索・変更する前に読む。"
+---
 # File Map
 
 > File-level dependency map for alfred-phrase-shelf.

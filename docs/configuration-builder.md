@@ -1,3 +1,6 @@
+---
+description: "このプロジェクト固有の Configuration Builder 設定（現在は空）と、変数名の規約を扱う。汎用の仕組みは alfred-workflow-notes 側を参照する。設定項目を追加するときにこの表へ登録するために読む。"
+---
 # Configuration Builder — This Project
 
 For the general Alfred Configuration Builder mechanism (widget types,
