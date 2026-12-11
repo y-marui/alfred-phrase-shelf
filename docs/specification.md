@@ -1,3 +1,6 @@
+---
+description: "snip コマンドの動作（# による 2 段階の絞り込み、カテゴリ一覧とスニペット一覧の結果アイテム）、データフロー、エラー処理、設定変数、性能などの制約を定義する。機能を追加・変更する前に読む。"
+---
 # Specification
 
 > Functional specification, behavior definition, and data flow for the
