@@ -22,6 +22,7 @@ AI はタスク開始時に以下の順で参照する:
 - `docs/ui-design.md`（UI 設計・コンポーネント仕様）
 - `docs/alfred-gallery-readiness.md`（Alfred Gallery 提出基準のチェックリストと未対応項目）
 - `docs/applied-charter-principles.md`（憲章のまとめ全文）
+- `docs/ai-project-rules.md`（Native vs. Go・テスト・Go 環境・Config Builder・コードスタイルの規則）
 
 Alfred ワークフロー開発の汎用知識（Configuration Builder の仕組み、`info.plist` オブジェクトスキーマ）は
 `docs/alfred-workflow-notes/` を参照する。このディレクトリは `alfred-workflow-template` が正本であり、
@@ -84,73 +85,13 @@ scripts/                   ← build-workflow.sh / extract-changelog.sh
 - カテゴリ名を `osascript` の AppleScript 文字列リテラルに埋め込む箇所は必ず
   `internal/phraseshelf.escapeAppleScriptString` を経由する（インジェクション対策）
 
-### Native vs. Go
+### Other Project Rules
 
-Alfred ネイティブのオブジェクト（Copy to Clipboard、Post Notification、Arguments and
-Variables、Conditional 等）で完全に代替できる処理は Go 側に書かない。判断の詳細・各
-オブジェクトの確認済み／未検証の制約は `docs/alfred-workflow-notes/workflow-object-schema.md`
-の「Native vs. Go」系の記述、および
-[`docs/dev-charter/topics/alfred/ALFRED_DEV_ENV.md`](docs/dev-charter/topics/alfred/ALFRED_DEV_ENV.md)
-の「Native vs. Go」節を参照する（両方ともこのテンプレートのGo移行時に追記したもの —
-内容を重複して書かない）。
-
-### Testing Conventions
-
-- `internal/`（`phraseshelf` / `phraseshelfcmd`）と `internal/scriptfilter` をテスト対象とする（`go test ./...`）
-- 実際の `osascript`／実際の Phrase Shelf アプリはテストで呼ばない — `phraseshelf.Store`
-  インターフェース越しにフェイクへ差し替える。JSON デコード自体は `osascript` 実行から
-  分離した `parseSnippetsJSON` を直接テストする
-- `cmd/phrase-shelf-alfred` には統合テストを持たない（意図的）—
-  実行すれば実際の `osascript`/実際のアプリを呼ぶことになるため上記方針に反する。
-  ロジックは `internal/phraseshelf`・`internal/phraseshelfcmd` のフェイク経由テストで
-  カバーする
-
-詳細な開発フロー・命名規則・コードレビュー手順は `DEVELOPING.md` を参照する。
-
-### Go Development Environment (GO_TOOLCHAIN)
-
-Go のバージョン管理方針・lint/format ツール選定・テスト方針・依存関係ポリシーは
-Alfred/Go ワークフロー共通の一般方針であり、二重管理しないため
-[`docs/dev-charter/topics/alfred/ALFRED_DEV_ENV.md`](docs/dev-charter/topics/alfred/ALFRED_DEV_ENV.md)
-の "Version Policy" / "Toolchain" / "Dependency Policy" を参照する。
-新しい Go コードを追加する場合、または依存関係を変更する場合はこれに従う。
-
-### Alfred Runtime (RUNTIME)
-
-ユニバーサル（amd64+arm64）バイナリのビルド方針（インタプリタ不要、`lipo` でのマージ）は
-一般方針のため [`docs/dev-charter/topics/alfred/ALFRED_DEV_ENV.md`](docs/dev-charter/topics/alfred/ALFRED_DEV_ENV.md)
-の "Alfred Runtime" を参照する。
-
-`workflow/info.plist` の Script Filter ノードの `script` キー（このプロジェクト固有のバイナリ名）:
-
-```bash
-./phrase-shelf-alfred "$1"
-```
-
-実際のビルド手順は `scripts/build-workflow.sh` を参照。
-
-### Configuration Management (CONFIG_BUILDER)
-
-- **ユーザーが設定する値はすべて Config Builder に入れる** — `workflow/info.plist` の `userconfigurationconfig` 配列に追加する
-- Alfred の `variables` キー（environment variable）は使わない。Config Builder で代替できる場合は必ず Config Builder を使う
-- Config Builder の値は Alfred がスクリプト実行時に環境変数として自動で渡すため、スクリプト側では `os.Getenv()` で読める
-- 新しい設定項目を追加するときは以下の型から選ぶ: `textfield` / `checkbox` / `select` / `file` / `password`
-
-### Code Style
-
-- コメントは **「なぜそうするか」のみ** 書く。コードから自明な処理には書かない
-- `gofmt` + `go vet`。CI で強制する
-- すべての exported 関数・型に doc コメントを検討する（自明でないもののみ）
-
-命名規則・コミットメッセージ形式・PR チェックリストは `DEVELOPING.md` を参照する。
-
-### Performance
-
-- Script Filter のレスポンスタイム目標: **100ms 未満**（コンパイル済みバイナリのため通常余裕がある）
-
-依存関係ポリシー（サードパーティ依存を追加しない方針）は上記「Go Development Environment
-(GO_TOOLCHAIN)」が参照する `ALFRED_DEV_ENV.md` の "Dependency Policy" を参照する
-（二重管理しない）。
+Native と Go の使い分け、テスト規約、Go 開発環境、Alfred ランタイム、Config Builder、
+コードスタイル、パフォーマンス目標は [docs/ai-project-rules.md](docs/ai-project-rules.md) を参照する
+（該当する作業の前に読む）。要点: Alfred ネイティブで代替できる処理は Go に書かない／
+実際の `osascript`・Phrase Shelf アプリをテストで呼ばない／ユーザー設定値は Config Builder に入れる
+（`variables` キーは使わない）。
 
 ---
 

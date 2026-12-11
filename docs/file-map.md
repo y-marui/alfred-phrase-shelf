@@ -64,3 +64,11 @@ cmd/phrase-shelf-alfred/main.go
 | `internal/phraseshelfcmd/phraseshelfcmd.go` | Result formatting for both stages |
 | `go.mod` | Module path |
 | `workflow/icon.png` | Workflow icon (still the 1×1px template placeholder — replace before any Alfred Gallery submission) |
+
+## AI Documentation
+
+| File | Role |
+|---|---|
+| `AI_CONTEXT.md` | AI entry point: reference order, overview, architecture constraints, prohibited actions |
+| `docs/ai-project-rules.md` | Detailed AI rules moved out of `AI_CONTEXT.md`: Native vs. Go, testing, Go environment, runtime, Config Builder, code style |
+| `docs/applied-charter-principles.md` | Full summary of the development charter for this project |
