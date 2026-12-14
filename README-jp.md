@@ -80,7 +80,6 @@ snip #memo              -> 未分類スニペットのうち "memo" にファジ
 | [docs/specification.md](docs/specification.md) | 機能仕様とデータフロー |
 | [docs/architecture.md](docs/architecture.md) | アーキテクチャとレイヤー設計 |
 | [docs/ui-design.md](docs/ui-design.md) | Alfred 結果アイテムの UI 規約 |
-| [docs/file-map.md](docs/file-map.md) | ファイル単位の依存関係 |
 
 ## License
 
